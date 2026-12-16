@@ -1,422 +1,404 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <title>JNMP Games | Tienda de videojuegos</title>
 
-    <title>Lugx Gaming Shop HTML5 Template</title>
+    <!-- Plantilla LUGX Gaming de TemplateMo -->
+    <link rel="stylesheet"
+          th:href="@{/vendor/bootstrap/css/bootstrap.min.css}">
 
-    <!-- Bootstrap core CSS -->
-    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet"
+          th:href="@{/assets/css/templatemo-lugx-gaming.css}">
 
+    <!-- Fuentes de Google -->
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&amp;family=Poppins:wght@400;600;700&amp;display=swap">
 
-    <!-- Additional CSS Files -->
-    <link rel="stylesheet" href="assets/css/fontawesome.css">
-    <link rel="stylesheet" href="assets/css/templatemo-lugx-gaming.css">
-    <link rel="stylesheet" href="assets/css/owl.css">
-    <link rel="stylesheet" href="assets/css/animate.css">
-    <link rel="stylesheet"href="https://unpkg.com/swiper@7/swiper-bundle.min.css"/>
-    <!--
+    <style>
 
-    TemplateMo 589 lugx gaming
+        /* Estilos generales */
 
-    https://templatemo.com/tm-589-lugx-gaming
+        body {
+            background: radial-gradient(ellipse at bottom right,
+            #241043, #09051b 65%);
+            color: white;
+            font-family: Poppins, sans-serif;
+        }
 
-    -->
+        /* Barra de navegación */
+
+        .barra {
+            background: #0c0723;
+            border-bottom: 1px solid #342056;
+        }
+
+        .marca {
+            gap: 12px;
+            color: white;
+            font: italic 800 2rem Arial, sans-serif;
+        }
+
+        .marca:hover,
+        .marca span,
+        .barra nav a:hover {
+            color: #43faff;
+        }
+
+        .marca img {
+            width: 66px;
+            height: 66px;
+            object-fit: contain;
+            border-radius: 15px;
+        }
+
+        .barra nav a {
+            color: white;
+            font-weight: 600;
+            padding: 8px 0;
+        }
+
+        .barra nav a[aria-current] {
+            border-bottom: 3px solid #43faff;
+        }
+
+        /* Imagen principal de la tienda */
+
+        .main-banner.portada {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding: clamp(60px, 7vw, 110px) 0;
+            background: #09051b;
+            border-radius: 0;
+        }
+
+        .portada img {
+            position: absolute;
+            inset: 0 0 0 auto;
+            width: 80%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        /* Degradado de la imagen */
+
+        .portada::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                    90deg,
+                    #09051b 20%,
+                    #09051bc9 38%,
+                    transparent 78%
+            ),
+            linear-gradient(
+                    0deg,
+                    #09051b,
+                    transparent 24%
+            );
+            z-index: -1;
+        }
+
+        /* Texto de bienvenida */
+
+        .portada .etiqueta {
+            color: #43faff;
+            font-weight: 700;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+
+        .portada h1,
+        .tarjeta h3 {
+            font-family: "Barlow Condensed", Impact, sans-serif;
+            font-style: italic;
+            font-weight: 800;
+            color: white;
+            line-height: .96;
+        }
+
+        .portada h1 {
+            font-size: clamp(3rem, 7vw, 7rem);
+            text-transform: uppercase;
+            margin: 18px 0 32px;
+        }
+
+        /* Botón principal */
+
+        .portada .main-button a {
+            background: linear-gradient(115deg, #a20adb, #5d21df);
+            border: 1px solid #da80ff;
+            box-shadow: 0 0 26px #932cff55;
+            font-size: 16px;
+            text-transform: none;
+            line-height: 50px;
+        }
+
+        .portada .main-button a:hover {
+            background: #6925c8;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #43faff;
+            outline-offset: 4px;
+        }
+
+        /* Apartado de categorías */
+
+        #categorias .section-heading h2 {
+            color: white;
+            text-transform: none;
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            line-height: 1.25;
+        }
+
+        .tarjeta {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            border: 1px solid #53347e;
+            aspect-ratio: 16 / 10;
+            background: #191137;
+        }
+
+        .tarjeta img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .tarjeta h3 {
+            position: absolute;
+            inset: auto 0 0;
+            padding: 22% 6% 6%;
+            font-size: clamp(2rem, 3vw, 3rem);
+            background: linear-gradient(
+                    transparent,
+                    #09051bf5
+            );
+        }
+
+        /* Efecto al pasar el ratón por las imágenes */
+
+        @media (prefers-reduced-motion: no-preference) {
+
+            .tarjeta img {
+                transition: transform .4s ease;
+            }
+
+            .tarjeta:hover img {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Adaptación para dispositivos móviles */
+
+        @media (max-width: 767px) {
+
+            .marca {
+                font-size: 1.25rem;
+                gap: 6px;
+            }
+
+            .marca img {
+                width: 42px;
+                height: 42px;
+            }
+
+            .barra nav {
+                font-size: .85rem;
+            }
+
+            .portada img {
+                width: 100%;
+            }
+
+            .portada::before {
+                background: linear-gradient(
+                        0deg,
+                        #09051b,
+                        #09051b66 90%
+                );
+            }
+
+            .main-banner.portada {
+                padding: 145px 0 36px;
+            }
+
+            .portada h1 {
+                font-size: min(13vw, 4.5rem);
+            }
+        }
+
+    </style>
 </head>
 
 <body>
 
-<!-- ***** Preloader Start ***** -->
-<div id="js-preloader" class="js-preloader">
-    <div class="preloader-inner">
-        <span class="dot"></span>
-        <div class="dots">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-    </div>
-</div>
-<!-- ***** Preloader End ***** -->
+<!-- Cabecera de la tienda -->
 
-<!-- ***** Header Area Start ***** -->
-<header class="header-area header-sticky">
-    <div class="container">
-        <div class="row">
-            <div class="col-12">
-                <nav class="main-nav">
-                    <!-- ***** Logo Start ***** -->
-                    <a href="index.html" class="logo">
-                        <img src="assets/images/logo.png" alt="" style="width: 158px;">
-                    </a>
-                    <!-- ***** Logo End ***** -->
-                    <!-- ***** Menu Start ***** -->
-                    <ul class="nav">
-                        <li><a href="index.html" class="active">Home</a></li>
-                        <li><a href="shop.html">Our Shop</a></li>
-                        <li><a href="product-details.html">Product Details</a></li>
-                        <li><a href="contact.html">Contact Us</a></li>
-                        <li><a href="#">Sign In</a></li>
-                    </ul>
-                    <a class='menu-trigger'>
-                        <span>Menu</span>
-                    </a>
-                    <!-- ***** Menu End ***** -->
-                </nav>
-            </div>
-        </div>
+<header class="barra">
+
+    <div class="container d-flex align-items-center
+                justify-content-between flex-wrap gap-2 py-2">
+
+        <!-- Logo de MJGame -->
+
+        <a class="marca d-flex align-items-center"
+           th:href="@{/}">
+
+            <img th:src="@{/assets/images/logo-tienda.webp}"
+                 alt="">
+
+            <strong><span>MJ</span>Game</strong>
+
+        </a>
+
+        <!-- Menú de navegación -->
+
+        <nav class="d-flex gap-3 gap-md-5"
+             aria-label="Navegación principal">
+
+            <a th:href="@{/}"
+               aria-current="page">
+                Inicio
+            </a>
+
+            <a href="#categorias">
+                Categorías
+            </a>
+
+        </nav>
+
     </div>
+
 </header>
-<!-- ***** Header Area End ***** -->
 
-<div class="main-banner">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-6 align-self-center">
-                <div class="caption header-text">
-                    <h6>Welcome to lugx</h6>
-                    <h2>BEST GAMING SITE EVER!</h2>
-                    <p>LUGX Gaming is free Bootstrap 5 HTML CSS website template for your gaming websites. You can download and use this layout for commercial purposes. Please tell your friends about TemplateMo.</p>
-                    <div class="search-input">
-                        <form id="search" action="#">
-                            <input type="text" placeholder="Type Something" id='searchText' name="searchKeyword" onkeypress="handle" />
-                            <button role="button">Search Now</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-4 offset-lg-2">
-                <div class="right-image">
-                    <img src="assets/images/banner-image.jpg" alt="">
-                    <span class="price">$22</span>
-                    <span class="offer">-40%</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+<!-- Contenido principal -->
 
-<div class="features">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-3 col-md-6">
-                <a href="#">
-                    <div class="item">
-                        <div class="image">
-                            <img src="assets/images/featured-01.png" alt="" style="max-width: 44px;">
-                        </div>
-                        <h4>Free Storage</h4>
-                    </div>
-                </a>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <a href="#">
-                    <div class="item">
-                        <div class="image">
-                            <img src="assets/images/featured-02.png" alt="" style="max-width: 44px;">
-                        </div>
-                        <h4>User More</h4>
-                    </div>
-                </a>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <a href="#">
-                    <div class="item">
-                        <div class="image">
-                            <img src="assets/images/featured-03.png" alt="" style="max-width: 44px;">
-                        </div>
-                        <h4>Reply Ready</h4>
-                    </div>
-                </a>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <a href="#">
-                    <div class="item">
-                        <div class="image">
-                            <img src="assets/images/featured-04.png" alt="" style="max-width: 44px;">
-                        </div>
-                        <h4>Easy Layout</h4>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </div>
-</div>
+<main id="inicio">
 
-<div class="section trending">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-6">
-                <div class="section-heading">
-                    <h6>Trending</h6>
-                    <h2>Trending Games</h2>
-                </div>
-            </div>
-            <div class="col-lg-6">
-                <div class="main-button">
-                    <a href="shop.html">View All</a>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="item">
-                    <div class="thumb">
-                        <a href="product-details.html"><img src="assets/images/trending-01.jpg" alt=""></a>
-                        <span class="price"><em>$28</em>$20</span>
-                    </div>
-                    <div class="down-content">
-                        <span class="category">Action</span>
-                        <h4>Assasin Creed</h4>
-                        <a href="product-details.html"><i class="fa fa-shopping-bag"></i></a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="item">
-                    <div class="thumb">
-                        <a href="product-details.html"><img src="assets/images/trending-02.jpg" alt=""></a>
-                        <span class="price">$44</span>
-                    </div>
-                    <div class="down-content">
-                        <span class="category">Action</span>
-                        <h4>Assasin Creed</h4>
-                        <a href="product-details.html"><i class="fa fa-shopping-bag"></i></a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="item">
-                    <div class="thumb">
-                        <a href="product-details.html"><img src="assets/images/trending-03.jpg" alt=""></a>
-                        <span class="price"><em>$64</em>$44</span>
-                    </div>
-                    <div class="down-content">
-                        <span class="category">Action</span>
-                        <h4>Assasin Creed</h4>
-                        <a href="product-details.html"><i class="fa fa-shopping-bag"></i></a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="item">
-                    <div class="thumb">
-                        <a href="product-details.html"><img src="assets/images/trending-04.jpg" alt=""></a>
-                        <span class="price">$32</span>
-                    </div>
-                    <div class="down-content">
-                        <span class="category">Action</span>
-                        <h4>Assasin Creed</h4>
-                        <a href="product-details.html"><i class="fa fa-shopping-bag"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+    <!-- Portada de la tienda -->
 
-<div class="section most-played">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-6">
-                <div class="section-heading">
-                    <h6>TOP GAMES</h6>
-                    <h2>Most Played</h2>
-                </div>
-            </div>
-            <div class="col-lg-6">
-                <div class="main-button">
-                    <a href="shop.html">View All</a>
-                </div>
-            </div>
-            <div class="col-lg-2 col-md-6 col-sm-6">
-                <div class="item">
-                    <div class="thumb">
-                        <a href="product-details.html"><img src="assets/images/top-game-01.jpg" alt=""></a>
-                    </div>
-                    <div class="down-content">
-                        <span class="category">Adventure</span>
-                        <h4>Assasin Creed</h4>
-                        <a href="product-details.html">Explore</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-2 col-md-6 col-sm-6">
-                <div class="item">
-                    <div class="thumb">
-                        <a href="product-details.html"><img src="assets/images/top-game-02.jpg" alt=""></a>
-                    </div>
-                    <div class="down-content">
-                        <span class="category">Adventure</span>
-                        <h4>Assasin Creed</h4>
-                        <a href="product-details.html">Explore</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-2 col-md-6 col-sm-6">
-                <div class="item">
-                    <div class="thumb">
-                        <a href="product-details.html"><img src="assets/images/top-game-03.jpg" alt=""></a>
-                    </div>
-                    <div class="down-content">
-                        <span class="category">Adventure</span>
-                        <h4>Assasin Creed</h4>
-                        <a href="product-details.html">Explore</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-2 col-md-6 col-sm-6">
-                <div class="item">
-                    <div class="thumb">
-                        <a href="product-details.html"><img src="assets/images/top-game-04.jpg" alt=""></a>
-                    </div>
-                    <div class="down-content">
-                        <span class="category">Adventure</span>
-                        <h4>Assasin Creed</h4>
-                        <a href="product-details.html">Explore</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-2 col-md-6 col-sm-6">
-                <div class="item">
-                    <div class="thumb">
-                        <a href="product-details.html"><img src="assets/images/top-game-05.jpg" alt=""></a>
-                    </div>
-                    <div class="down-content">
-                        <span class="category">Adventure</span>
-                        <h4>Assasin Creed</h4>
-                        <a href="product-details.html">Explore</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-2 col-md-6 col-sm-6">
-                <div class="item">
-                    <div class="thumb">
-                        <a href="product-details.html"><img src="assets/images/top-game-06.jpg" alt=""></a>
-                    </div>
-                    <div class="down-content">
-                        <span class="category">Adventure</span>
-                        <h4>Assasin Creed</h4>
-                        <a href="product-details.html">Explore</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+    <div class="main-banner portada">
 
-<div class="section categories">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-12 text-center">
-                <div class="section-heading">
-                    <h6>Categories</h6>
-                    <h2>Top Categories</h2>
-                </div>
-            </div>
-            <div class="col-lg col-sm-6 col-xs-12">
-                <div class="item">
-                    <h4>Action</h4>
-                    <div class="thumb">
-                        <a href="product-details.html"><img src="assets/images/categories-01.jpg" alt=""></a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg col-sm-6 col-xs-12">
-                <div class="item">
-                    <h4>Action</h4>
-                    <div class="thumb">
-                        <a href="product-details.html"><img src="assets/images/categories-05.jpg" alt=""></a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg col-sm-6 col-xs-12">
-                <div class="item">
-                    <h4>Action</h4>
-                    <div class="thumb">
-                        <a href="product-details.html"><img src="assets/images/categories-03.jpg" alt=""></a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg col-sm-6 col-xs-12">
-                <div class="item">
-                    <h4>Action</h4>
-                    <div class="thumb">
-                        <a href="product-details.html"><img src="assets/images/categories-04.jpg" alt=""></a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg col-sm-6 col-xs-12">
-                <div class="item">
-                    <h4>Action</h4>
-                    <div class="thumb">
-                        <a href="product-details.html"><img src="assets/images/categories-05.jpg" alt=""></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+        <img th:src="@{/images/categories/carreras.png}"
+             alt=""
+             fetchpriority="high">
 
-<div class="section cta">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-5">
-                <div class="shop">
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <div class="section-heading">
-                                <h6>Our Shop</h6>
-                                <h2>Go Pre-Order Buy & Get Best <em>Prices</em> For You!</h2>
-                            </div>
-                            <p>Lorem ipsum dolor consectetur adipiscing, sed do eiusmod tempor incididunt.</p>
-                            <div class="main-button">
-                                <a href="shop.html">Shop Now</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-5 offset-lg-2 align-self-end">
-                <div class="subscribe">
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <div class="section-heading">
-                                <h6>NEWSLETTER</h6>
-                                <h2>Get Up To $100 Off Just Buy <em>Subscribe</em> Newsletter!</h2>
-                            </div>
-                            <div class="search-input">
-                                <form id="subscribe" action="#">
-                                    <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Your email...">
-                                    <button type="submit">Subscribe Now</button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+        <div class="container">
 
-<footer>
-    <div class="container">
-        <div class="col-lg-12">
-            <p>Copyright © 2048 LUGX Gaming Company. All rights reserved. &nbsp;&nbsp; <a rel="nofollow" href="https://templatemo.com" target="_blank">Design: TemplateMo</a></p>
+            <div class="row">
+
+                <div class="col-lg-8 text-start">
+
+                    <p class="etiqueta">
+                        Bienvenido a MJGame
+                    </p>
+
+                    <h1>
+                        Tu tienda de<br>
+                        videojuegos
+                    </h1>
+
+                    <div class="main-button">
+
+                        <a href="#categorias">
+                            Explorar categorías
+                            <span aria-hidden="true">↓</span>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
+
     </div>
+
+    <!-- Categorías de videojuegos -->
+
+    <section class="container pt-2 pb-5"
+             id="categorias"
+             aria-labelledby="titulo-categorias">
+
+        <div class="section-heading mb-4">
+
+            <h2 id="titulo-categorias">
+                Explora por categoría
+            </h2>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Categoría Acción -->
+
+            <div class="col-md-4">
+
+                <article class="tarjeta">
+
+                    <img th:src="@{/images/categories/accion.png}"
+                         alt="">
+
+                    <h3>Acción</h3>
+
+                </article>
+
+            </div>
+
+            <!-- Categoría Aventura -->
+
+            <div class="col-md-4">
+
+                <article class="tarjeta">
+
+                    <img th:src="@{/images/categories/aventura.png}"
+                         alt="">
+
+                    <h3>Aventura</h3>
+
+                </article>
+
+            </div>
+
+            <!-- Categoría Carreras -->
+
+            <div class="col-md-4">
+
+                <article class="tarjeta">
+
+                    <img th:src="@{/images/categories/carreras.png}"
+                         alt="">
+
+                    <h3>Carreras</h3>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- Pie de página -->
+
+<footer class="mt-0 bg-transparent text-center py-4"
+        style="background-image: none; min-height: 0">
+
+    <small>MJGame · Tienda de videojuegos</small>
+
 </footer>
-
-<!-- Scripts -->
-<!-- Bootstrap core JavaScript -->
-<script src="vendor/jquery/jquery.min.js"></script>
-<script src="vendor/bootstrap/js/bootstrap.min.js"></script>
-<script src="assets/js/isotope.min.js"></script>
-<script src="assets/js/owl-carousel.js"></script>
-<script src="assets/js/counter.js"></script>
-<script src="assets/js/custom.js"></script>
 
 </body>
 </html>
